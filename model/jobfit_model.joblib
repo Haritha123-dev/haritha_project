@@ -1,0 +1,11 @@
+from sklearn.linear_model import LogisticRegression
+from sklearn.datasets import load_iris
+import joblib
+import os
+
+X, y = load_iris(return_X_y=True)
+clf = LogisticRegression(max_iter=200).fit(X, y)
+
+os.makedirs("model", exist_ok=True)
+joblib.dump(clf, "model/jobfit_model.joblib")
+print("Dummy model saved!")
